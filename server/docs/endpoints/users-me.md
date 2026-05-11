@@ -1,0 +1,11 @@
+# Perfil autenticado
+- **Ruta**: `GET /api/v1/users/me`
+- **Metodo**: `GET`
+- **Autenticacion**: si (Bearer JWT)
+- **Roles permitidos**: cualquier rol (`admin`, `collaborator`, `client`)
+- **Entrada (req.body / params / query / files)**: ninguna
+- **Salida esperada**: `200` con `{ message: 'OK', data: { id, name, email, role, createdAt, updatedAt } }`.
+- **Errores manejados**:
+  - `401` si falta header `Authorization` o el token no es válido/expiró.
+  - `401` si `req.user` no se estableció después del middleware (poco común).
+- **Notas internas**: se usa `authenticate` para poblar `req.user` y luego `getUserById` lo recarga (mantiene datos frescos).

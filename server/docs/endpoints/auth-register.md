@@ -1,0 +1,14 @@
+# Registrar usuario
+- **Ruta**: `POST /api/v1/auth/register`
+- **Metodo**: `POST`
+- **Autenticacion**: no
+- **Roles permitidos**: ninguno
+- **Entrada (req.body / params / query / files)**:
+  - `name`: string, mínimo 3 caracteres.
+  - `email`: email válido.
+  - `password`: contraseña fuerte (mínimo 8 caracteres + mayúsculas/minúsculas/dígitos/caracteres especiales).
+- **Salida esperada**: `201` con `{ message: 'User created', data: { id, name, email, role, createdAt, updatedAt } }`.
+- **Errores manejados**:
+  - `422` para fallas del validador (campos faltantes o inválidos).
+  - `409` si ya existe un usuario con el mismo email.
+- **Notas internas**: el servicio hashea la contraseña y guarda el rol `client` por defecto (a menos que se reserve otro flujo). `sanitizeUser` remueve el campo `password`.

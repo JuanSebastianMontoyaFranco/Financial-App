@@ -1,0 +1,16 @@
+# Actualizar usuario
+- **Ruta**: `PUT /api/v1/users/update/:id`
+- **Metodo**: `PUT`
+- **Autenticacion**: si (Bearer JWT)
+- **Roles permitidos**: `admin`
+- **Entrada (req.body / params / query / files)**:
+  - `id` en params.
+  - Campos opcionales: `name`, `email` (email válido), `role` (`admin`/`collaborator`/`client`), `password` (contraseña fuerte).
+- **Salida esperada**: `200` con `{ message: 'User updated', data: { id, name, email, role, createdAt, updatedAt } }`.
+- **Errores manejados**:
+  - `401`/`403` si falta token o no es admin.
+  - `400` si falta `id` en params (`extractId`).
+  - `404` si no se encuentra el usuario (`updateUser`).
+  - `409` si se intenta cambiar a un email ya usado por otro usuario.
+  - `422` si fallan las validaciones.
+- **Notas internas**: si se envía `password`, se vuelve a hashear antes de guardar y la respuesta incluye la fila actualizada.

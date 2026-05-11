@@ -1,0 +1,13 @@
+# Login
+- **Ruta**: `POST /api/v1/auth/login`
+- **Metodo**: `POST`
+- **Autenticacion**: no
+- **Roles permitidos**: ninguno
+- **Entrada (req.body / params / query / files)**:
+  - `email`: email válido.
+  - `password`: string no vacío.
+- **Salida esperada**: `200` con `{ message: 'Login successful', data: { token, user: { id, name, email, role, createdAt, updatedAt } } }`.
+- **Errores manejados**:
+  - `422` para peticiones inválidas por el validador.
+  - `401` si el email no existe o la contraseña no coincide.
+- **Notas internas**: `loginUser` genera un JWT de 2 horas y devuelve el usuario sin password mediante `sanitizeUser`.

@@ -1,0 +1,14 @@
+# Guardar personalizacion
+- **Ruta**: `POST /api/v1/personalization`
+- **Metodo**: `POST`
+- **Autenticacion**: si (Bearer JWT)
+- **Roles permitidos**: `admin`
+- **Entrada (req.body / params / query / files)**:
+  - `heroText`: string opcional hasta 500 caracteres (puede omitirse).
+  - `heroImage`: archivo opcional (form-data) que se guarda en `/uploads`.
+- **Salida esperada**: `200` con `{ message: 'Personalización actualizada', data: { id, heroText, heroImage, createdAt, updatedAt } }`.
+- **Errores manejados**:
+  - `401`/`403` si falta token o no es admin.
+  - `422` si `heroText` excede 500 caracteres.
+  - `400` si no se manda texto ni imagen (el archivo si fue subido se elimina).
+- **Notas internas**: borra la imagen anterior de disco si se reemplaza; `savePersonalization` actualiza solo los campos provisiónados.

@@ -1,0 +1,14 @@
+# Crear usuario por admin
+- **Ruta**: `POST /api/v1/users/create`
+- **Metodo**: `POST`
+- **Autenticacion**: si (Bearer JWT)
+- **Roles permitidos**: `admin`
+- **Entrada (req.body / params / query / files)**:
+  - `name`, `email`, `password` (mismas reglas que el registro).
+  - `role`: uno de `admin`, `collaborator`, `client`.
+- **Salida esperada**: `201` con `{ message: 'User created', data: { id, name, email, role, createdAt, updatedAt } }`.
+- **Errores manejados**:
+  - `401`/`403` si falta token o el usuario no es admin.
+  - `422` para violaciones de validación o campos obligatorios.
+  - `409` si el email ya está registrado.
+- **Notas internas**: el servicio hace hashing de la contraseña y responde con `sanitizeUser` evitando exponer el password.

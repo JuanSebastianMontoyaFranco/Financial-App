@@ -1,0 +1,12 @@
+# Eliminar usuario
+- **Ruta**: `DELETE /api/v1/users/remove/:id`
+- **Metodo**: `DELETE`
+- **Autenticacion**: si (Bearer JWT)
+- **Roles permitidos**: `admin`
+- **Entrada (req.body / params / query / files)**:
+  - `id` en params.
+- **Salida esperada**: `200` con `{ message: 'User deleted', data: null }`.
+- **Errores manejados**:
+  - `401`/`403` si falta token o el rol no es admin.
+  - `404` si no existe el usuario solicitado.
+- **Notas internas**: `deleteUser` usa `User.destroy`; lanza `ApiError(404)` si no se borró ninguna fila.
